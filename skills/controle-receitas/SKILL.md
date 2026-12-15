@@ -4,7 +4,7 @@ description: >-
   Receitas, estornos e sobra do mês. Usar sempre que registrar receita (ex. "recebi o salário", "caiu um freela de 350", "vendi o monitor por 200"), registrar ou consultar estorno/reembolso (ex. "recebi estorno da Renner de 120", "a Renner já estornou os 120?", "a empresa reembolsou a viagem, 350"), corrigir pontualmente receita/estorno ("errei, o salário foi 4.500"), perguntar sobra/guardado ou meta do mês, pedir fluxo mês a mês, consultar receitas por fonte/período, ou mencionar transferência entre contas próprias ou receita em moeda estrangeira ("recebi US$ 100 de freela, caíram R$ 512"). Não usar para fechamento mensal/relatório anual consultivo (`consultor-financas`), panorama/projeção do mês corrente (`diagnostico-gastos`) nem correção em lote (`manutencao-controle`). Grava em financas/receitas.csv; estornos como linhas negativas de financas/gastos.csv, com `controle-gastos`.
 license: MIT
 author: jota
-version: 0.2.1
+version: 0.2.2
 category: chat
 tags: [financas, receitas, estornos]
 ---
@@ -180,7 +180,7 @@ dez/2026 (parcial até 15/12) R$ 5.000,00 R$ 4.850,00   R$ 150,00
 |---|---|---|
 | `controle-gastos` | Gastos comuns, categorias/orçamentos, formato de `gastos.csv`/`config.json`, importação | Dona dos arquivos; regras integrais de escrita/triagem/orçamento. Receitas/meta: skill `controle-receitas` |
 | `contas-a-vencer` | Vencimentos, fixos, contas a pagar | Não toca em receitas |
-| `diagnostico-gastos` | Panorama, projeção, drill-down (somente leitura) | Lê `receitas.csv`/meta daqui; formato de `receitas.csv` e meta na `controle-receitas` |
+| `diagnostico-gastos` | Panorama, projeção, drill-down (somente leitura) | Não lê `receitas.csv`/meta; sobra/meta/receitas seguem esta skill |
 | `consultor-financas` | Fechamento mensal/anual consultivo (somente leitura) | Lê sobra/meta daqui; formato de `receitas.csv` e meta na `controle-receitas` |
 | `manutencao-controle` | Categorias e reescrita **em lote** de `financas/` (inclui `receitas.csv`) | Correção pontual de receita/estorno é desta skill; lote é dela |
 
