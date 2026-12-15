@@ -33,7 +33,7 @@ package.json, tsconfig.json
 | `consultor-financas` | Fechamento mensal/anual, padrões de gasto e consultoria — somente leitura (irmã) |
 | `manutencao-controle` | Categorias, palavras-chave e histórico em lote do controle — única irmã autorizada a reescrever `financas/` em massa, com prévia + confirmação |
 | `habit-tracker` | Rastreador de hábitos por chat: check-ins, streaks, lembretes e relatórios (ledger `habits/state.json`) |
-| `telegram-assistant` | Bot Telegram com mídia, grupos e inline queries (EN) |
+| `telegram-assistant` | Overlay de resposta no canal Telegram já roteado/autorizado: mídia endereçada e grupos; inline só com handler real do deployment (EN) |
 | `web-researcher` | Pesquisa web profunda com citação de fontes — nunca cita URL não lida (EN) |
 
 Cada skill segue o idioma do seu público (PT-BR ou EN) e declara as próprias
