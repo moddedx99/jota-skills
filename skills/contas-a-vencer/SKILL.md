@@ -4,7 +4,7 @@ description: >-
   Agenda de contas a vencer e pagamentos do controle de gastos pessoal. Usar sempre que o usuário perguntar o que vence ou o que falta pagar ("o que vence essa semana?", "tem conta vencendo até dia 30?", "quais contas vêm aí?"), consultar os gastos fixos ("quais são meus gastos fixos?", "quanto são meus fixos?"), checar contas atrasadas ("esqueci de pagar algo?", "tem algo atrasado?"), pedir os compromissos restantes do mês ("o que ainda falta pagar este mês?"), ou configurar gasto fixo de valor variável ("a conta de luz varia de 120 a 180") ou de frequência não mensal ("cadastre o IPTU anual", "plano trimestral"). Lê recorrentes e parcelas de financas/config.json junto com a skill controle-gastos.
 license: MIT
 author: jota
-version: 0.1.0
+version: 0.1.1
 category: chat
 tags: [financas, vencimentos, fixos]
 ---
@@ -28,13 +28,13 @@ Não use para registrar gastos comuns ("almoço 47") ou fixos mensais de valor c
 
 Tudo vem de `financas/config.json` (modelo completo na skill `controle-gastos`):
 
-- `recorrentes` (gastos fixos) — item base: `{ "dia": 1, "valor": 2400.00, "categoria": "Moradia", "descricao": "Aluguel", "conta": "" }`;
-- `parcelas` — itens acompanhados pela skill `controle-gastos`, com `valor_parcela`, `proximas` datas e `categoria`;
+- `recorrentes` (gastos fixos) — item base: `{ "dia": 1, "valor": 2400.00, "categoria": "Moradia", "descricao": "Aluguel", "conta": "" }` (opcionais da dona: `pagamento`, `frequencia`, `valor_min`/`valor_max`, `ativo`, `ultimo_lancamento`);
+- `parcelas` — itens acompanhados pela skill `controle-gastos` (schema v2 na dona), com `valor_parcela`, `proximas` datas, `categoria`, `parcela_atual`, `n_parcelas` e `concluida`: só datas em `proximas` contam como a vencer (data paga nunca volta a `proximas`); item antigo sem os campos novos segue os defaults de migração da dona;
 - **extensões desta skill** (campos opcionais no item de `recorrentes`):
   - `frequencia`: "mensal" (padrão, pode ser omitida), "trimestral", "semestral" ou "anual";
   - valor variável: `"valor": null` com `"valor_min": 120.0` e `"valor_max": 180.0`.
 
-Vencimentos são calculados a partir de `dia` + `frequencia`, no fuso do `config.json`; "hoje" é a data local nesse fuso. Um recorrente anual vence no mesmo dia/mês a cada ano; trimestral e semestral contam os meses a partir do cadastro.
+Vencimentos são calculados a partir de `dia` + `frequencia`, no fuso do `config.json`; "hoje" é a data local nesse fuso. Um recorrente anual vence no mesmo dia/mês a cada ano; trimestral e semestral contam os meses a partir do cadastro. Dia 29–31 tem **clamp ancorado** sem deriva (fev ⇒ último dia; o mês seguinte volta ao dia original) — mesma regra da dona. "Ainda não lançado" detecta-se por `ultimo_lancamento` (mensal: mesmo AAAA-MM; demais frequências: mesma data esperada), não só por descrição/valor no razão.
 
 ## Próximos vencimentos
 

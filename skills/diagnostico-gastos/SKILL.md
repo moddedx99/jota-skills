@@ -4,7 +4,7 @@ description: >-
   Diagnóstico e panorama financeiro do controle de gastos pessoal. Usar sempre que o usuário perguntar se está no orçamento ("estou no orçamento?", "como andam meus orçamentos?"), pedir explicação de uma categoria alta ("por que gastei tanto com uber / com delivery este mês?"), pedir o status do controle ("como está o controle?", "desde quando você registra meus gastos?") ou a projeção do mês ("no ritmo atual, quanto vou gastar?"). Somente leitura dos arquivos de financas/ — não registra nada; registros seguem a skill controle-gastos.
 license: MIT
 author: jota
-version: 0.1.0
+version: 0.1.1
 category: chat
 tags: [financas, analise, orcamento]
 ---
@@ -33,7 +33,7 @@ Não use para registrar, importar ou configurar — esta skill não escreve. Con
 - **Cobertura**: nada antes da primeira linha do razão ("não há registros antes de 15/11/2026"); o mês do primeiro registro é parcial — avise ao exibi-lo.
 - **Nome próximo**: o usuário cita uma categoria que não existe ("comida", "streaming") → use a mais próxima e diga o mapeamento ("comida = Alimentação aqui") ou liste as parecidas e pergunte; nunca invente categoria nova para responder.
 - **Totais líquidos**: somas incluem estornos; com estornos no período, mostre também o bruto.
-- Cálculos padrão: média diária do mês = gastos do mês até ontem ÷ dias decorridos até ontem; % do orçamento = total da categoria no mês ÷ orçamento da categoria (categorias com orçamento nulo ficam de fora das porcentagens).
+- Cálculos padrão (espelham a dona `controle-gastos`): média diária por ramo — mês completo: total líquido ÷ dias do mês; mês corrente: até ontem ÷ dias decorridos até ontem; dia 1º: omitir a linha; anuais/parcela-total fora da média, reportados à parte. % do orçamento = total líquido da categoria no mês ÷ orçamento (categorias com orçamento nulo ficam de fora das porcentagens, listadas como "sem limite").
 
 ## Panorama do orçamento ("estou no orçamento?")
 
