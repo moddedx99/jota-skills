@@ -1,2 +1,23 @@
+# Dependências e build do validador (npm install / npm run build)
 node_modules/
 dist/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Segredos locais — nunca commitar (modelo versionável: .env.example)
+.env
+.env.*
+!.env.example
+
+# Downloads locais do zeroclaw (instalar fora do repo, em ~/.zeroclaw/bin)
+/zeroclaw-*.zip
+/SHA256SUMS
+
+# Lixo de SO
+.DS_Store
+Thumbs.db
+desktop.ini
+.kilo
