@@ -4,7 +4,7 @@ description: >-
   Controle de gastos pessoais em linguagem natural: registro, relatórios de período, consultas e análise mensal de economia. Usar sempre que o usuário registrar um gasto (ex. "gastei 45 no almoço", "uber 23 reais", "almoço 47", "parcelei 1200 em 3x"), pedir relatório de período, consulta, comparação ou análise rápida de gastos, falar de orçamento de categoria, gastos fixos, parcelas ou assinaturas no registro, ou pedir para configurar/importar/exportar o controle financeiro. Não usar para fechamento mensal consultivo ou relatório anual consultivo (siga `consultor-financas`), panorama/projeção do mês corrente ou "estou no orçamento?" (siga `diagnostico-gastos`), receitas/estornos (siga `controle-receitas`), agenda de vencimentos (siga `contas-a-vencer`) nem manutenção em lote (siga `manutencao-controle`). Registra no CSV do workspace, categoriza, checa limites de orçamento e gera insights de economia.
 license: MIT
 author: jota
-version: 0.2.1
+version: 0.3.0
 category: chat
 tags: [featured, financas, orcamento, pessoal, community]
 ---
@@ -79,6 +79,8 @@ data;hora;valor;categoria;descricao;pagamento;conta
     "resumo_semanal": { "ativo": false, "dia": "domingo", "hora": "20:00" }
   },
   "parcelas": [],
+  "meta_economia_mensal": null,
+  "meta_economia_mensal_inicio": null,
   "exportar": "csv",
   "categorias": {
     "Alimentação": { "orcamento": 900, "palavras_chave": ["almoço", "almoco", "jantar", "lanche", "café", "cafe", "restaurante", "padaria", "mercado", "supermercado", "feira", "hortifruti", "delivery", "ifood", "rappi", "uber eats", "pizza", "sushi", "açai", "acai", "hamburguer", "marmita", "comida"] },
@@ -105,11 +107,12 @@ Observações do modelo:
 - Item em `importados`: `{ "arquivo": "extrato.csv", "sha256": "<hex ou null>", "importado_em": "2027-01-10", "linhas": 42 }`.
 - **Migração (campos novos opcionais, CSV inalterado)**: item antigo sem os campos novos é lido com defaults — `recorrentes`: `frequencia` mensal, `pagamento` "", `ativo` true, `ultimo_lancamento` null; `parcelas`: `parcela_atual` = `n_parcelas − len(proximas)` (0 se `proximas` ausente), `dia_vencimento` = dia de `proximas[0]` (ou o dia da compra), `id` = slug de `descricao`+`total`, `ultima_parcela_ajuste` = `total − valor_parcela×n_parcelas`, `concluida` = `parcela_atual ≥ n_parcelas`; `conta` vazia antiga = primeira de `contas`. Os defaults são gravados na próxima escrita do item; nunca reescreva o histórico do CSV só para migrar.
 - Toda configuração dada pelo usuário (categoria, orçamento, palavra-chave aprendida, recorrente, conta, fuso, limiares de alerta) é persistida nele na hora; nada fica só "na conversa".
+- `meta_economia_mensal` e `meta_economia_mensal_inicio`: formato, defaults e migração na skill `controle-receitas`, dona também de `financas/receitas.csv` — campo ausente = `null` (sem meta), início ausente/`null` = sem início expresso; config antigo sem os campos é lido assim e só os ganha na próxima escrita da meta pela irmã.
 
 ## Fluxo de registro de um gasto
 
 0. **Triagem de domínio (antes de extrair valor)** — sequencialmente, pare no primeiro que casar:
-   - **Receita/estorno/reembolso** ("recebi o salário", "recebi estorno da Renner de 120") → skill `controle-receitas`; mínimo inline se ela não estiver carregada: estorno exige buscar o gasto original (mesma categoria) e, sem original ou ambíguo, perguntar a categoria antes de gravar linha negativa. Nunca registre entrada como gasto positivo.
+   - **Receita/estorno/reembolso** ("recebi o salário", "recebi estorno da Renner de 120") → skill `controle-receitas`; mínimo inline se ela não estiver carregada: estorno exige buscar o gasto original (mesma categoria); ambíguo ⇒ mostrar os candidatos e perguntar qual linha é o original; sem original ⇒ perguntar a categoria (nome existente em `config.json`) antes de gravar linha negativa. Nunca registre entrada como gasto positivo.
    - **Transferência entre contas próprias** ("transferi 500 da poupança pra corrente") → não registre nada; confirme que não entra no controle.
    - **Valor em moeda estrangeira** ("paguei 10 dólares na Steam") → pergunte o equivalente em R$ da fatura/extrato e só registre após esse valor; nunca converta, nunca use câmbio inventado (o original pode ir na descrição: "Steam (US$ 10)").
    - **Futuro, hipótese ou negação** ("amanhã pago o aluguel", "quanto custaria um uber de 28?", "não gastei os 47 do almoço") → não registre; pergunte se quer agendar/lembrete.

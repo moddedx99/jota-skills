@@ -4,7 +4,7 @@ description: >-
   Consultor financeiro do controle de gastos pessoal, com fechamento mensal, relatório anual, padrões de gasto e planos de melhoria. Usar sempre que o usuário pedir relatório mensal ou fechamento do mês ("meu relatório do mês", "fechamento de janeiro", "como foi meu mês?"), relatório anual ("meu ano em números", "relatório anual", "quanto gastei no ano?"), padrões de gasto ao longo dos meses ("meus padrões", "série mensal de alimentação", "meus gastos variam ao longo do ano?"), ou consultoria ("como consultor, onde posso melhorar?", "me ajuda a organizar o orçamento", "como usar melhor meu dinheiro?", "quanto preciso de reserva?"). Cruza gastos, receitas, orçamentos e fixos de financas/ e recomenda alternativas com números reais. Somente leitura; registros seguem a skill controle-gastos.
 license: MIT
 author: jota
-version: 0.1.0
+version: 0.1.1
 category: chat
 tags: [financas, consultoria, relatorios]
 ---
@@ -26,7 +26,7 @@ Não use para registrar, importar ou configurar — esta skill não escreve; pro
 
 ## Dados e regras
 
-- Lê `financas/gastos.csv` (estornos são linhas negativas), `financas/receitas.csv` (se existir) e `financas/config.json` (orçamentos, `recorrentes`, `meta_economia_mensal`, fuso). Formatos na skill `controle-gastos`.
+- Lê `financas/gastos.csv` (estornos são linhas negativas), `financas/receitas.csv` (se existir) e `financas/config.json` (orçamentos, `recorrentes`, `meta_economia_mensal`/`meta_economia_mensal_inicio`, fuso). Formatos de `gastos.csv`/`config.json` na skill `controle-gastos`; formato, defaults e vigência de `receitas.csv` e dos campos de meta na skill `controle-receitas` (ausente/`null`/`0`/negativa = sem meta; início futuro só vale a partir do mês de `meta_economia_mensal_inicio`).
 - **Nunca invente números**: toda afirmação sai de cálculo sobre os arquivos; economia estimada mostra a conta.
 - **Janela real**: cite sempre o período coberto; mês ou ano parcial dizem "(parcial, rastreando desde DD/MM)". Nada antes da primeira linha do razão.
 - **Comparações** quando houver dados: mês vs mês anterior, ano vs ano anterior; sem o comparativo, mostre só o período.

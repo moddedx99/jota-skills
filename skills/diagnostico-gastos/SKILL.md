@@ -4,7 +4,7 @@ description: >-
   Diagnóstico e panorama financeiro do controle de gastos pessoal. Usar sempre que o usuário perguntar se está no orçamento ("estou no orçamento?", "como andam meus orçamentos?"), pedir explicação de uma categoria alta ("por que gastei tanto com uber / com delivery este mês?"), pedir o status do controle ("como está o controle?", "desde quando você registra meus gastos?") ou a projeção do mês ("no ritmo atual, quanto vou gastar?"). Somente leitura dos arquivos de financas/ — não registra nada; registros seguem a skill controle-gastos.
 license: MIT
 author: jota
-version: 0.1.1
+version: 0.1.2
 category: chat
 tags: [financas, analise, orcamento]
 ---
@@ -25,7 +25,7 @@ Não use para registrar, importar ou configurar — esta skill não escreve. Con
 
 ## Dados e regras
 
-- Lê `financas/gastos.csv` (colunas `data;hora;valor;categoria;descricao;pagamento;conta`; estornos são linhas negativas — ver `controle-receitas`), `financas/receitas.csv` (se existir) e `financas/config.json` (orçamentos, fuso). Formatos completos na skill `controle-gastos`.
+- Lê `financas/gastos.csv` (colunas `data;hora;valor;categoria;descricao;pagamento;conta`; estornos são linhas negativas — ver `controle-receitas`), `financas/receitas.csv` (se existir) e `financas/config.json` (orçamentos, fuso). Formato de `gastos.csv`/`config.json` (orçamentos, fuso) na skill `controle-gastos`; formato de `receitas.csv` e de `meta_economia_mensal`/`meta_economia_mensal_inicio` (ausente = `null`, sem meta) na skill `controle-receitas`.
 - **Nunca invente números**: todo valor sai de cálculo sobre os arquivos. Sem dados do período: "não há gastos registrados em <período>".
 - **Abra com o número e o período**; a comparação vem depois.
 - **Fonte estreita**: pergunta sobre uma categoria soma só ela no período; não recalcule o mês inteiro.
