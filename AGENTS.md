@@ -103,7 +103,7 @@ existentes para skills novas (preserve quando **editar** uma que já os tem).
 ## 5. Anatomia obrigatória do corpo
 
 Espelhe a anatomia das skills locais (template em
-`templates/skill/SKILL.md`, destilado de `controle-gastos`, `agenda` e
+`templates/skill/SKILL.md`, destilado de `controle-gastos`, `agenda-compartilhada` e
 `habit-tracker`):
 
 1. **Pitch** (1 parágrafo): o que você é. Se houver família, declare aqui a
@@ -116,14 +116,15 @@ Espelhe a anatomia das skills locais (template em
    com redirect nomeado para a skill certa.
 4. **Ferramentas assumidas/proibidas desta skill** — não existe catálogo
    único no repo; cada skill declara o seu e **não** se "corrige" a divergência
-   alheia. Exemplos: `agenda` prescreve `shell`+`jq`+`file_write`+`cron_add`;
+   alheia. Exemplos: `agenda-compartilhada` prescreve `shell`+`file_write`+`cron_add`
+   (módulo Python embutido na própria skill, sem `jq`);
    `habit-tracker` proíbe `shell` e `schedule` e proíbe passar
    `allowed_tools` no cron; `web-researcher` usa `web_search` (docs dizem
    `web_search_tool`). Inclua o **fallback** quando uma tool essencial não
    existir (padrão `controle-gastos`: sem cron, avisar em vez de fingir;
    `habit-tracker`: sem `scheduler.enabled`, dizer e continuar registrando).
 5. **Fonte de verdade/dados**: arquivo(s) do workspace, modelo canônico exato
-   ("não invente campos" — padrão `agenda`), ler antes, regravar completo,
+   ("não invente campos" — padrão `agenda-compartilhada`), ler antes, regravar completo,
    validar depois de gravar.
 6. **Fluxos numerados** (uma operação por fluxo; nunca inventar número/dado).
 7. **Formato de saída** (modelo copiável da resposta típica).
@@ -184,7 +185,7 @@ Espelhe a anatomia das skills locais (template em
   campo novo (compatível); **major** = quebra de formato de dados persistido.
 - Se o formato persistido mudar, deixe **nota de migração na própria skill**
   (o que muda, como o dado antigo é tratado na próxima leitura/escrita —
-  padrão `agenda`: "repair fields outside the set on next write").
+  padrão `agenda-compartilhada`: "repair fields outside the set on next write").
 
 ## 9. Validação
 

@@ -55,7 +55,8 @@ para <outro caso limítrofe> — <para onde vai / o que você responde>.
 
 <!--
 Declare as tools assumidas e as proibidas DESTA skill (não existe catálogo
-único no repo). Ex.: agenda usa `shell`+`jq`+`file_write`+`cron_add`;
+único no repo). Ex.: agenda-compartilhada usa `shell`+`file_write`+`cron_add`
+(módulo Python embutido na própria skill, sem `jq`);
 habit-tracker proíbe `shell`/`schedule` e proíbe passar `allowed_tools` no cron.
 Se uma tool essencial não estiver disponível, diga o que fazer (fallback).
 -->
@@ -134,7 +135,7 @@ confirmar. Nunca invente número que o usuário não disse.
 
 <!--
 Só se a skill tiver lembrete/job recorrente. Padrão local (controle-gastos/
-agenda): job com nome estável, `cron_list` antes de criar, `cron_update`
+agenda-compartilhada): job com nome estável, `cron_list` antes de criar, `cron_update`
 para reutilizar o mesmo job, fuso vindo do config/arquivo de dados, prompt
 copiável abaixo. Se o runtime não tiver cron disponível, declare o fallback
 (ex.: avisar na próxima conversa em vez de fingir que agendou).
