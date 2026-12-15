@@ -12,6 +12,9 @@ npm-debug.log*
 .env.*
 !.env.example
 
+# Config/estado local do Kilo (pode conter credenciais — nunca commitar)
+/.kilo/
+
 # Downloads locais do zeroclaw (instalar fora do repo, em ~/.zeroclaw/bin)
 /zeroclaw-*.zip
 /SHA256SUMS
